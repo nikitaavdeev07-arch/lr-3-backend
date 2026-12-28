@@ -34,23 +34,29 @@
 
 
 ❌ Ошибки валидации (демонстрация 400/404)
-bash
-curl -i http://localhost:3000/tasks/999
-bash
-curl -i http://localhost:3000/tasks/abc
-bash
-curl -i "http://localhost:3000/tasks?filter=done"
-bash
-curl -i "http://localhost:3000/tasks?filter=title:abc"
-bash
-curl -i "http://localhost:3000/tasks?filter=done:maybe"
-bash
-curl -i "http://localhost:3000/tasks?sort=unknown"
-bash
-curl -i "http://localhost:3000/tasks?sort=id&order=up"
-bash
-curl -i "http://localhost:3000/tasks?page=0"
-bash
-curl -i "http://localhost:3000/tasks?limit=200"
-bash
-curl -i http://localhost:3000/unknown
+# Все задачи
+curl.exe -i http://localhost:3000/tasks
+
+# Одна задача
+curl.exe -i http://localhost:3000/tasks/1
+
+# 404 — нет такой задачи
+curl.exe -i http://localhost:3000/tasks/999
+
+# 400 — id не число
+curl.exe -i http://localhost:3000/tasks/abc
+
+# Поиск
+curl.exe -i "http://localhost:3000/tasks?search=отчёт"
+
+# Сортировка
+curl.exe -i "http://localhost:3000/tasks?sort=deadline&order=desc"
+
+# Пагинация
+curl.exe -i "http://localhost:3000/tasks?page=2&limit=3"
+
+# Фильтр
+curl.exe -i "http://localhost:3000/tasks?filter=done:true"
+
+# Комбинированный
+curl.exe -i "http://localhost:3000/tasks?filter=priority:high&sort=deadline&order=asc&page=1&limit=2"
