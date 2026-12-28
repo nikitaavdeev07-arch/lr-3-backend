@@ -1,0 +1,56 @@
+Что демонстрируем	Ссылка
+Все задачи (по умолчанию page=1, limit=10)	http://localhost:3000/tasks
+Поиск по названию	http://localhost:3000/tasks?search=задач
+Поиск по названию (регистр не важен)	http://localhost:3000/tasks?search=КУПИТЬ
+Фильтр: выполненные	http://localhost:3000/tasks?filter=done:true
+Фильтр: невыполненные	http://localhost:3000/tasks?filter=done:false
+Фильтр: выполненные (1/0)	http://localhost:3000/tasks?filter=done:1
+Фильтр по приоритету high	http://localhost:3000/tasks?filter=priority:high
+Фильтр по приоритету medium	http://localhost:3000/tasks?filter=priority:medium
+Фильтр по приоритету low	http://localhost:3000/tasks?filter=priority:low
+Сортировка по id (asc)	http://localhost:3000/tasks?sort=id&order=asc
+Сортировка по id (desc)	http://localhost:3000/tasks?sort=id&order=desc
+Сортировка по title	http://localhost:3000/tasks?sort=title&order=asc
+Сортировка по priority	http://localhost:3000/tasks?sort=priority&order=desc
+Сортировка по deadline	http://localhost:3000/tasks?sort=deadline&order=asc
+Пагинация: стр. 1, по 3	http://localhost:3000/tasks?page=1&limit=3
+Пагинация: стр. 2, по 3	http://localhost:3000/tasks?page=2&limit=3
+Пагинация: стр. 3, по 3	http://localhost:3000/tasks?page=3&limit=3
+Комбинация: поиск + фильтр + сорт + пагинация	http://localhost:3000/tasks?search=за&filter=done:false&sort=priority&order=desc&page=1&limit=2
+Одна задача (id=1)	http://localhost:3000/tasks/1
+Одна задача (id=7)	http://localhost:3000/tasks/7
+❌ 404: задача не найдена	http://localhost:3000/tasks/999
+❌ 400: id не число	http://localhost:3000/tasks/abc
+❌ 400: неверный filter (нет :)	http://localhost:3000/tasks?filter=done
+❌ 400: фильтр по запрещённому полю	http://localhost:3000/tasks?filter=title:abc
+❌ 400: неверное значение done	http://localhost:3000/tasks?filter=done:maybe
+❌ 400: неверное поле сортировки	http://localhost:3000/tasks?sort=unknown
+❌ 400: неверный order	http://localhost:3000/tasks?sort=id&order=up
+❌ 400: page < 1	http://localhost:3000/tasks?page=0
+❌ 400: limit > 100	http://localhost:3000/tasks?limit=200
+❌ 404: неизвестный маршрут	http://localhost
+:3000/unknown
+
+
+
+❌ Ошибки валидации (демонстрация 400/404)
+bash
+curl -i http://localhost:3000/tasks/999
+bash
+curl -i http://localhost:3000/tasks/abc
+bash
+curl -i "http://localhost:3000/tasks?filter=done"
+bash
+curl -i "http://localhost:3000/tasks?filter=title:abc"
+bash
+curl -i "http://localhost:3000/tasks?filter=done:maybe"
+bash
+curl -i "http://localhost:3000/tasks?sort=unknown"
+bash
+curl -i "http://localhost:3000/tasks?sort=id&order=up"
+bash
+curl -i "http://localhost:3000/tasks?page=0"
+bash
+curl -i "http://localhost:3000/tasks?limit=200"
+bash
+curl -i http://localhost:3000/unknown
